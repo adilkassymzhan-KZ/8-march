@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Милой Алине с 8 Марта!</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #fffdf9;
+            overflow: hidden;
+            font-family: 'Georgia', 'serif';
+        }
+
+        .background-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('image_1.png');
+            background-size: repeat;
+            opacity: 0.15;
+            z-index: -1;
+            transition: background-position 0.1s ease;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
+            padding: 50px;
+            max-width: 500px;
+            text-align: center;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: cardAppear 1s ease-out forwards;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes cardAppear {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card h1 {
+            color: #d17a7e;
+            font-size: 32px;
+            margin-bottom: 25px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .card p {
+            color: #555;
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .signature {
+            text-align: right;
+            font-style: italic;
+            color: #888;
+            margin-top: 30px !important;
+            font-size: 16px !important;
+        }
+
+        .avatar-corner {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 6px solid #fff;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+            background: #fff;
+            z-index: 10;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .avatar-corner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .avatar-corner:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+        }
+
+        .avatar-corner:hover img {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-pattern" id="bg-pattern"></div>
+
+    <div class="avatar-corner">
+        <img src="image_0.png" alt="Ангел">
+    </div>
+
+    <div class="card">
+        <h1>Для Алины 🌷</h1>
+        <p>
+            Пусть этот весенний день подарит море улыбок, нежности и тепла. Твоя уникальность и яркость вдохновляют, словно звезды и кометы в самой прекрасной вселенной. Оставайся всегда такой же волшебной.
+        </p>
+        <p>С 8 Марта!</p>
+        <p class="signature">с любовью Кирилл†♥</p>
+    </div>
+
+    <script>
+        document.addEventListener('mousemove', (e) => {
+            const bgPattern = document.getElementById('bg-pattern');
+            const x = (window.innerWidth / 2 - e.pageX) / 100;
+            const y = (window.innerHeight / 2 - e.pageY) / 100;
+            bgPattern.style.backgroundPosition = `${x}px ${y}px`;
+        });
+    </script>
+
+</body>
+</html>
